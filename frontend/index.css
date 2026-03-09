@@ -1,0 +1,178 @@
+/* Reset básico para evitar diferenças entre navegadores */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Corpo da página */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #dfdcdc;
+    padding: 30px;
+}
+
+/* Área do título e descrição */
+div {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Título principal */
+h1 {
+    color: #861a1a;
+    margin-bottom: 14px;
+}
+
+/* Parágrafo de descrição */
+p {
+    color: #4f0b0b;
+    font-size: 14px;
+}
+
+/* Formulário */
+form {
+    max-width: 670px;
+    margin: 0 auto;
+}
+
+/* Fieldsets (caixas de grupos) */
+fieldset {
+    border: 1px solid #912020;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+/* Título dos fieldsets */
+legend {
+    padding: 0 10px;
+    font-weight: bold;
+    color: #444;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+/* Efeito ao clicar no input */
+input:focus {
+    outline: none;
+    border-color: #584f96;
+    background-color: #f9f9ff;
+}
+
+
+button {
+    background-color: #9674b6;      /* cor do botão */
+    color: white;                   /* cor do texto */
+    padding: 12px 24px;             /* tamanho interno */
+    border: none;                   /* remove borda padrão */
+    border-radius: 8px;             /* cantos arredondados */
+    font-size: 16px;                /* tamanho da fonte */
+    font-weight: bold;
+    cursor: pointer;                /* mãozinha ao passar o mouse */
+    transition: 0.3s;               /* animação suave */
+}
+button:hover {
+    background-color: #bd95e2;
+    transform: scale(1.05); /* cresce levemente */
+}
+
+
+button:active {
+    transform: scale(0.98);
+}
+
+
+
+/* =========================
+   WRAPPER DA TABELA
+========================= */
+
+.tabela-wrapper {
+    max-width: 950px;
+    margin: 0 auto;
+    overflow-x: auto;
+}
+
+/* =========================
+   TABELA
+========================= */
+
+.tabela-usuarios {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+/* barra dos id's */
+
+.tabela-usuarios th {
+    background: #bd98e0;
+    color: white;
+    padding: 14px;
+    font-size: 15px;
+}
+
+.tabela-usuarios td {
+    padding: 14px;
+    border-bottom: 1px solid #cfb4b4;
+    vertical-align: middle;
+}
+
+/* Hover suave */
+.tabela-usuarios tbody tr:hover {
+    background-color: #e7e1ea;
+}
+
+/* =========================
+   COLUNA AÇÕES
+========================= */
+
+.col-acoes {
+    width: 160px;
+}
+
+/* container dos botões */
+.acoes-botoes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: stretch;
+}
+
+/* botões menores dentro da tabela */
+.tabela-usuarios button {
+    padding: 6px 10px;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+/* botão excluir */
+.botao-excluir {
+    background-color: #d94c48;
+}
+
+.botao-excluir:hover {
+    background-color: #bf3732;
+}

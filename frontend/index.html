@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>Autentificação</title>
+</head>
+
+<body>
+
+    <div>
+        <h1>To-Do List com Autenticação</h1>
+        <p>Esta é a página de tarefas do sistema de autenticação.</p>
+        <br>
+    </div>
+
+    <form id="formCadastro">
+
+        <!--  ID oculto para PUT -->
+        <input type="hidden" id="idUsuario">
+
+        <fieldset>
+            <legend>Cadastro pessoal</legend>
+
+            <label>E-mail:</label>
+            <input type="email" id="email" required>
+
+            <br><br>
+
+            <label>Nome:</label>
+            <input type="text" id="nome" required>
+
+            <br><br>
+
+            <label>Senha:</label>
+            <input type="password" id="senha" required>
+        </fieldset>
+
+        <br>
+
+        <fieldset>
+            <legend>Tarefas da Empresa</legend>
+
+            <label>Criação de tarefas:</label>
+            <input type="text" id="criacao" required>
+
+            <br><br>
+
+            <label>Conclusão de tarefas:</label>
+            <input type="text" id="conclusao" required>
+        </fieldset>
+
+        <br>
+
+        <fieldset>
+            <legend>Relatório de Tarefas</legend>
+
+            <label>Atividade realizada:</label>
+            <input type="text" id="atividade" required>
+
+            <br><br>
+
+            <label>Enviar:</label>
+            <input type="text" id="envio" required>
+        </fieldset>
+
+        <br><br>
+
+        <button type="submit">Salvar</button>
+        <button type="button" onclick="limparFormulario()">Limpar</button>
+    </form>
+
+    <!--  divisor estilizado -->
+    <hr class="divisor-usuarios">
+
+    <!--  título com classe -->
+    <h2 class="titulo-usuarios">Usuários cadastrados</h2>
+
+    <!--  wrapper profissional -->
+    <div class="tabela-wrapper">
+        <table class="tabela-usuarios">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th class="col-acoes">Ações</th>
+                </tr>
+            </thead>
+            <tbody id="tabelaUsuarios"></tbody>
+        </table>
+    </div>
+
+    <script>
+        const form = document.getElementById("formCadastro");
+
+        // CARREGA USUÁRIOS AO ABRIR
+        listarUsuarios();
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const id = document.getElementById("idUsuario").value;
+
+            const dados = {
+                email: document.getElementById("email").value,
+                nome: document.getElementById("nome").value,
+                senha: document.getElementById("senha").value,
+                criacao: document.getElementById("criacao").value,
+                conclusao: document.getElementById("conclusao").value,
+                atividade: document.getElementById("atividade").value,
+                envio: document.getElementById("envio").value
+            };
+
+            try {
+                if (id) {
+                    await fetch(`http://localhost:3001/usuarios/${id}`, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(dados)
+                    });
+                    alert("Usuário atualizado!");
+                } else {
+                    await fetch("http://localhost:3001/usuarios", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(dados)
+                    });
+                    alert("Usuário criado!");
+                }
+
+                limparFormulario();
+                listarUsuarios();
+
+            } catch (erro) {
+                console.error("Erro:", erro);
+                alert("Erro ao enviar dados");
+            }
+        });
+
+        // LISTAR USUÁRIOS
+        async function listarUsuarios() {
+            const resposta = await fetch("http://localhost:3001/usuarios");
+            const usuarios = await resposta.json();
+
+            const tabela = document.getElementById("tabelaUsuarios");
+            tabela.innerHTML = "";
+
+            usuarios.forEach(u => {
+                tabela.innerHTML += `
+                    <tr>
+                        <td>${u.id}</td>
+                        <td>${u.nome}</td>
+                        <td>${u.email}</td>
+                        <td>
+                            <div class="acoes-botoes">
+                                <button onclick='editarUsuario(${JSON.stringify(u)})'>Editar</button>
+                                <button class="botao-excluir" onclick='deletarUsuario(${u.id})'>Excluir</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        //  EDITAR
+        function editarUsuario(usuario) {
+            document.getElementById("idUsuario").value = usuario.id;
+            document.getElementById("email").value = usuario.email;
+            document.getElementById("nome").value = usuario.nome;
+            document.getElementById("senha").value = usuario.senha || "";
+            document.getElementById("criacao").value = usuario.criacao || "";
+            document.getElementById("conclusao").value = usuario.conclusao || "";
+            document.getElementById("atividade").value = usuario.atividade || "";
+            document.getElementById("envio").value = usuario.envio || "";
+        }
+
+        // DELETE
+        async function deletarUsuario(id) {
+            await fetch(`http://localhost:3001/usuarios/${id}`, {
+                method: "DELETE"
+            });
+
+            listarUsuarios();
+        }
+
+        //  LIMPAR
+        function limparFormulario() {
+            form.reset();
+            document.getElementById("idUsuario").value = "";
+        }
+    </script>
+
+</body>
+</html>
